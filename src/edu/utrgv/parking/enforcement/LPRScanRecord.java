@@ -47,7 +47,7 @@ public class LPRScanRecord {
         return permitZone;
     }
 
-    public boolean getHasADAPermit() {
+    public boolean hasADAPermit() {
         return hasADAPermit;
     }
 
@@ -55,7 +55,7 @@ public class LPRScanRecord {
         return unpaidCitationsCount;
     }
 
-    public String getlotRequiredZone() {
+    public String getLotRequiredZone() {
         return lotRequiredZone;
     }
 
@@ -71,4 +71,7 @@ public class LPRScanRecord {
         return activePermitIdsOnCampus;
     }
 
+    public String getLotName() {
+        return lotName;
+    }
 }
