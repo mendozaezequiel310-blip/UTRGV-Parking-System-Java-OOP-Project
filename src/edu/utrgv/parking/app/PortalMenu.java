@@ -1,6 +1,8 @@
 package edu.utrgv.parking.app;
 
 import edu.utrgv.parking.model.*;
+import edu.utrgv.parking.campus.*;
+
 import java.util.Scanner;
 
 public class PortalMenu {
@@ -8,15 +10,36 @@ public class PortalMenu {
     private final MyParkingPortal portal;
     private final PatrolSimulation patrol;
     private final Scanner input;
+    private final Campus campus;
 
     public PortalMenu(
             MyParkingPortal portal,
             PatrolSimulation patrol,
-            Scanner input) {
+            Scanner input,
+            Campus campus) {
 
         this.portal = portal;
         this.patrol = patrol;
         this.input = input;
+        this.campus = campus;
+    }
+
+    // Clear Windows terminal
+    private void clearScreen() {
+
+        try {
+            new ProcessBuilder("cmd", "/c", "cls")
+                    .inheritIO()
+                    .start()
+                    .waitFor();
+
+        } catch (Exception e) {
+
+            // Fallback if terminal clearing is unavailable
+            for (int i = 0; i < 50; i++) {
+                System.out.println();
+            }
+        }
     }
 
     public void start() {
@@ -25,7 +48,9 @@ public class PortalMenu {
 
         while (running) {
 
-            System.out.println("\n================================");
+            clearScreen();
+
+            System.out.println("================================");
             System.out.println("       UTRGV myParking");
             System.out.println("================================");
             System.out.println("1. Register Campus Member");
@@ -35,6 +60,7 @@ public class PortalMenu {
             System.out.println("5. View Citations");
             System.out.println("6. Submit Citation Appeal");
             System.out.println("7. Start LPR Patrol");
+            System.out.println("8. View Campus Parking Lots");
             System.out.println("0. Exit");
 
             System.out.print("\nSelect an option: ");
@@ -71,6 +97,10 @@ public class PortalMenu {
                     startPatrol();
                     break;
 
+                case "8":
+                    viewParkingLots();
+                    break;
+
                 case "0":
                     running = false;
                     System.out.println("Thank you for using UTRGV myParking!");
@@ -78,6 +108,11 @@ public class PortalMenu {
 
                 default:
                     System.out.println("Invalid selection.");
+            }
+
+            if (running) {
+                System.out.println("\nPress ENTER to return to the main menu...");
+                input.nextLine();
             }
         }
     }
@@ -140,23 +175,7 @@ public class PortalMenu {
         System.out.print("Enter campus member ID: ");
         String id = input.nextLine().trim();
 
-        CampusMember member = null;
-
-        // Locate the campus member
-        for (MyParkingPortal.VehicleRegistration registration
-                : portal.getAllRegistrations()) {
-
-            if (registration.getMember().getId().equalsIgnoreCase(id)) {
-                member = registration.getMember();
-                break;
-            }
-        }
-
-        // A member without an existing vehicle can also register.
-        // This lookup uses the portal's member lookup method.
-        if (member == null) {
-            member = portal.getMember(id);
-        }
+        CampusMember member = portal.getMember(id);
 
         if (member == null) {
             System.out.println("Campus member not found.");
@@ -169,7 +188,10 @@ public class PortalMenu {
         System.out.print("Enter vehicle type (CAR/MOTORCYCLE): ");
         String vehicleType = input.nextLine().trim().toUpperCase();
 
-        if (plate.isEmpty() || vehicleType.isEmpty()) {
+        if (plate.isEmpty() ||
+                !(vehicleType.equals("CAR") ||
+                  vehicleType.equals("MOTORCYCLE"))) {
+
             System.out.println("Invalid vehicle information.");
             return;
         }
@@ -247,59 +269,50 @@ public class PortalMenu {
         portal.submitAppeal(plate, reason);
     }
 
-    private void startPatrol() {
+    private void viewParkingLots() {
 
-        System.out.println("\n===== PATROL CONFIGURATION =====");
+        System.out.println("\n===== CAMPUS PARKING LOTS =====");
 
-        System.out.print("Enter parking lot (E8, E16, B1): ");
-        String lot = input.nextLine().trim().toUpperCase();
-
-        System.out.print("Enter required zone (ZONE_1, ZONE_2, ZONE_3): ");
-        String zone = input.nextLine().trim().toUpperCase();
-
-        System.out.println("\nSpace Type:");
-        System.out.println("1. STANDARD");
-        System.out.println("2. ADA");
-        System.out.println("3. MOTORCYCLE");
-        System.out.println("4. MOBILE_PAY");
-
-        System.out.print("Select space type: ");
-        String spaceChoice = input.nextLine();
-
-        String spaceType;
-
-        switch (spaceChoice) {
-
-            case "1":
-                spaceType = "STANDARD";
-                break;
-
-            case "2":
-                spaceType = "ADA";
-                break;
-
-            case "3":
-                spaceType = "MOTORCYCLE";
-                break;
-
-            case "4":
-                spaceType = "MOBILE_PAY";
-                break;
-
-            default:
-                System.out.println("Invalid space type.");
-                return;
-        }
-
-        if (lot.isEmpty() ||
-                !(zone.equals("ZONE_1") ||
-                  zone.equals("ZONE_2") ||
-                  zone.equals("ZONE_3"))) {
-
-            System.out.println("Invalid patrol configuration.");
+        if (campus.getParkingLots().isEmpty()) {
+            System.out.println("No parking lots available.");
             return;
         }
 
-        patrol.startPatrol(lot, zone, spaceType);
+        for (ParkingLot lot : campus.getParkingLots()) {
+
+            System.out.println("\nLot ID: " + lot.getLotId());
+            System.out.println("Zone: " + lot.getZoneType());
+
+            for (ParkingSpace space : lot.getParkingSpaces()) {
+
+                String status = space.isOccupied()
+                        ? "Occupied"
+                        : "Available";
+
+                System.out.println(
+                        space.getSpaceId()
+                        + " | " + space.getSpaceType()
+                        + " | " + status
+                );
+            }
+        }
+    }
+
+    private void startPatrol() {
+
+        System.out.println("\n===== START LPR PATROL =====");
+
+        viewParkingLots();
+
+        System.out.print("\nEnter parking lot ID: ");
+
+        String lotId = input.nextLine().trim().toUpperCase();
+
+        if (campus.findParkingLot(lotId) == null) {
+            System.out.println("Parking lot not found.");
+            return;
+        }
+
+        patrol.startPatrol(campus, lotId);
     }
 }

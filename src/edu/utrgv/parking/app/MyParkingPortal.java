@@ -33,6 +33,16 @@ public class MyParkingPortal {
         System.out.println("Type: " + member.getMemberType());
     }
 
+    // Find a campus member by ID
+    public CampusMember getMember(String id) {
+
+        if (id == null) {
+            return null;
+        }
+
+        return members.get(id.trim());
+    }
+
     // Register a vehicle and associate it with a permit
     public boolean registerVehicle(
             CampusMember member,
@@ -44,7 +54,8 @@ public class MyParkingPortal {
             return false;
         }
 
-        String plate = vehicle.getLicensePlate().toUpperCase();
+        String plate = vehicle.getLicensePlate()
+                .trim().toUpperCase();
 
         if (!members.containsKey(member.getId())) {
             System.out.println("Member must be registered first.");
@@ -93,16 +104,25 @@ public class MyParkingPortal {
         return true;
     }
 
+    // Find a vehicle registration by license plate
     public VehicleRegistration getRegistration(String plate) {
-        return registrations.get(plate.toUpperCase());
+
+        if (plate == null) {
+            return null;
+        }
+
+        return registrations.get(plate.trim().toUpperCase());
     }
 
+    // Get all vehicle registrations
     public Collection<VehicleRegistration> getAllRegistrations() {
+
         return Collections.unmodifiableCollection(
                 registrations.values()
         );
     }
 
+    // Get IDs of all active permits
     public List<String> getActivePermitIds() {
 
         List<String> permitIds = new ArrayList<>();
@@ -152,7 +172,7 @@ public class MyParkingPortal {
         }
     }
 
-    // Display permits
+    // Display parking permits
     public void viewPermit(String plate) {
 
         VehicleRegistration registration = getRegistration(plate);
@@ -204,7 +224,7 @@ public class MyParkingPortal {
         }
     }
 
-    // Submit an appeal
+    // Submit a citation appeal
     public void submitAppeal(String plate, String reason) {
 
         if (getRegistration(plate) == null) {
@@ -225,13 +245,13 @@ public class MyParkingPortal {
             return;
         }
 
-        logger.logAppeal(plate.toUpperCase(), reason);
+        logger.logAppeal(plate.trim().toUpperCase(), reason);
 
         System.out.println("Appeal submitted successfully!");
         System.out.println("Status: Pending Review");
     }
 
-    // Inner class to associate a member, vehicle, and permit
+    // Inner class connecting a member, vehicle, and permit
     public static class VehicleRegistration {
 
         private final CampusMember member;
