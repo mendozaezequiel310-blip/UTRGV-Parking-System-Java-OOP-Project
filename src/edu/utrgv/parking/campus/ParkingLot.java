@@ -1,4 +1,4 @@
-age edu.utrgv.parking.campus;
+package edu.utrgv.parking.campus;
 
 import java.util.ArrayList;
 
@@ -35,7 +35,7 @@ public class ParkingLot
     }
 
     // Returns the lsit of parking spaces
-    public ArrayLost<ParkingSpace> getParkingSpaces()
+    public ArrayList<ParkingSpace> getParkingSpaces()
     {
         return parkingSpaces;
     }
@@ -61,10 +61,9 @@ public class ParkingLot
 
     //Removes a parking space fromo parking lot
     public void removeParkingSpace(ParkingSpace space)
-    [
+    {
         parkingSpaces.remove(space);
-
-    ]
+    }
 
     // Returns the total number of spaces
     public int getTotalSpaces()

@@ -2,7 +2,7 @@ package edu.utrgv.parking.campus;
 
 public class MobilePaySpace extends ParkingSpace implements payable
 {
-
+private double hourlyRate;
 
 // Constructor: initialized parking space Id
 public MobilePaySpace(String spaceId, double hourlyRate)
@@ -28,6 +28,11 @@ public void setHourlyRate(double hourlyRate)
 
 // Overrides abstract method from ParkingSpace
 //to identify this as mobile payment space
+@Override
+public String getSpaceType(){
+    return "Mobile Payment Space";
+}
+
 @Override
 public double calculateFee(double hours)
 {

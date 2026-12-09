@@ -1,15 +1,17 @@
 package edu.utrgv.parking.campus;
 
-public class ADASpace(String spaceId)
-{
-    super(spaceId);
+public class ADASpace extends ParkingSpace{
+    public ADASpace(String spaceId)
+    {
+        super(spaceId);
 
-}
+    }
 
-//Overrides abstract method from PArkingSpace
-@Override
-public String getSpaceType()
-{
-    return "ADA Accessible";
+    //Overrides abstract method from ParkingSpace
+    @Override
+    public String getSpaceType()
+    {
+        return "ADA Accessible";
 
+    }
 }

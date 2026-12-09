@@ -9,8 +9,8 @@ public MotorcycleSpace(String spaceId)
 }
 
 
-//Overrides teh abstract method from ParkingSpace
-@Overrride
+//Overrides the abstract method from ParkingSpace
+@Override
 public String getSpaceType()
 {
     return "Motorcycle";
