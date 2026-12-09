@@ -1,14 +1,10 @@
-package edu.utrgv.parking.campus; 
+package edu.utrgv.parking.campus;
 
-public class ZoneType 
-{
-    public static String ZONE_1 = "Zone 1";
-    public static String ZONE_2 = "Zone 2";
-    public static String ZONE_3 = "Zone 3";
+public class ZoneType {
 
-    public static String MOBILE_PAY = "Mobile Pay";
+    public static final String ZONE_1 = "ZONE_1";
+    public static final String ZONE_2 = "ZONE_2";
+    public static final String ZONE_3 = "ZONE_3";
 
-
-
-
+    public static final String MOBILE_PAY = "MOBILE_PAY";
 }

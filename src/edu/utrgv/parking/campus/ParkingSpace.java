@@ -32,6 +32,12 @@ public abstract class ParkingSpace
         this.spaceId = spaceId;
     }
 
+    public void setOccupied(boolean occupied) 
+    {
+    
+        this.occupied = occupied;
+    }
+
     // Abstract method
     public abstract String getSpaceType();
 

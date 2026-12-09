@@ -1,6 +1,8 @@
 package edu.utrgv.parking.campus;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 // Represents a UTRGV campus containing multiple parking lots.
 public class Campus {
@@ -26,8 +28,8 @@ public class Campus {
     }
 
     // Returns the list of parking lots.
-    public ArrayList<ParkingLot> getParkingLots() {
-        return parkingLots;
+    public List<ParkingLot> getParkingLots() {
+        return Collections.unmodifiableList(parkingLots);
     }
 
     // Adds a parking lot to the campus.

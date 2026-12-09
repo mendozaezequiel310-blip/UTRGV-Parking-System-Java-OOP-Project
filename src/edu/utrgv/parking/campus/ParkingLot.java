@@ -1,6 +1,8 @@
 package edu.utrgv.parking.campus;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 // represents parking lot with multiple parking spaces
 public class ParkingLot
@@ -35,9 +37,9 @@ public class ParkingLot
     }
 
     // Returns the lsit of parking spaces
-    public ArrayList<ParkingSpace> getParkingSpaces()
+    public List<ParkingSpace> getParkingSpaces() 
     {
-        return parkingSpaces;
+    return Collections.unmodifiableList(parkingSpaces);
     }
 
     // Updates parking lot ID

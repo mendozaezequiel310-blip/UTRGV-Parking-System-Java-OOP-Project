@@ -11,7 +11,7 @@ public class ADASpace extends ParkingSpace{
     @Override
     public String getSpaceType()
     {
-        return "ADA Accessible";
+        return "ADA";
 
     }
 }
