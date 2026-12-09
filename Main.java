@@ -34,50 +34,44 @@ public class Main {
         CitationLogger logger = new CitationLogger();
 
         // Connect enforcement processor
-        EnforcementCitationProcessor processor =
-                new EnforcementCitationProcessor(engine);
+        EnforcementCitationProcessor processor = new EnforcementCitationProcessor(engine);
 
         // Initialize LPR scanner
-        LPRScanner scanner =
-                new LPRScanner(processor, logger);
+        LPRScanner scanner = new LPRScanner(processor, logger);
 
-        // Initialize parking portal
-        MyParkingPortal portal =
-                new MyParkingPortal(logger);
+        // Initialize myParking portal
+        MyParkingPortal portal = new MyParkingPortal(logger);
 
         // Create campus
         Campus campus = new Campus("UTRGV");
 
         // Create parking lots
-        ParkingLot lot1 =
-                new ParkingLot("LOT-1", ZoneType.ZONE_1);
+        ParkingLot lot1 = new ParkingLot("LOT-1", ZoneType.ZONE_1);
 
-        ParkingLot lot2 =
-                new ParkingLot("LOT-2", ZoneType.ZONE_2);
+        ParkingLot lot2 = new ParkingLot("LOT-2", ZoneType.ZONE_2);
 
-        ParkingLot lot3 =
-                new ParkingLot("LOT-3", ZoneType.ZONE_3);
+        ParkingLot lot3 = new ParkingLot("LOT-3", ZoneType.ZONE_3);
 
-        // Add spaces to Lot 1
+        // Add parking spaces to Lot 1
         lot1.addParkingSpace(new RegularSpace("1A"));
         lot1.addParkingSpace(new RegularSpace("1B"));
         lot1.addParkingSpace(new ADASpace("1C"));
         lot1.addParkingSpace(new MotorcycleSpace("1D"));
         lot1.addParkingSpace(new MobilePaySpace("1E", 2.00));
 
-        // Add spaces to Lot 2
+        // Add parking spaces to Lot 2
         lot2.addParkingSpace(new RegularSpace("2A"));
         lot2.addParkingSpace(new RegularSpace("2B"));
         lot2.addParkingSpace(new ADASpace("2C"));
         lot2.addParkingSpace(new MotorcycleSpace("2D"));
 
-        // Add spaces to Lot 3
+        // Add parking spaces to Lot 3
         lot3.addParkingSpace(new RegularSpace("3A"));
         lot3.addParkingSpace(new RegularSpace("3B"));
         lot3.addParkingSpace(new ADASpace("3C"));
         lot3.addParkingSpace(new MotorcycleSpace("3D"));
 
-        // Register lots with campus
+        // Add lots to campus
         campus.addParkingLot(lot1);
         campus.addParkingLot(lot2);
         campus.addParkingLot(lot3);
@@ -86,13 +80,14 @@ public class Main {
         PatrolSimulation patrol =
                 new PatrolSimulation(scanner, portal);
 
-        // Initialize user input
+        // Initialize terminal input
         Scanner input = new Scanner(System.in);
 
         // Initialize portal menu
         PortalMenu menu =
                 new PortalMenu(portal, patrol, input, campus);
 
+        // Display system information
         System.out.println("\nSystem initialized successfully!");
         System.out.println("Campus: " + campus.getCampusName());
         System.out.println("Parking Lots: " + campus.getTotalLots());
@@ -101,6 +96,7 @@ public class Main {
         // Start application
         menu.start();
 
+        // Shut down application
         System.out.println("\nShutting down UTRGV Parking System.");
 
         input.close();
